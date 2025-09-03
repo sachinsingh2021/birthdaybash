@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Happy Birthday, Saturday! 🎂✨</title>
+    <meta
+      name="description"
+      content="A cute, animated, mobile-first birthday surprise for Satwika (Saturday)!"
+    />
+    <style>
+      :root {
+        --bg: #0f1020; /* starry night */
+        --card: #17182d;
+        --ink: #f6f7ff;
+        --ink-dim: #d7dcff;
+        --accent: #ff6ec7; /* pinky */
+        --accent-2: #7cf7ff; /* aqua */
+        --accent-3: #ffd166; /* honey */
+        --muted: #8c8fb3;
+        --good: #51e29b;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        --radius: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial, "Noto Color Emoji", "Apple Color Emoji",
+          sans-serif;
+        background: radial-gradient(
+          1200px 700px at 50% -10%,
+          #1b1d3a 0%,
+          var(--bg) 60%,
+          #0b0c18 100%
+        );
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      /* Container */
+      .app {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        isolation: isolate;
+      }
+
+      /* card */
+      .card {
+        position: relative;
+        width: min(520px, 100%);
+        min-height: min(82vh, 720px);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.02),
+            rgba(255, 255, 255, 0.01)
+          ),
+          var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      /* top bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0)
+        );
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        font-size: 14px;
+        color: var(--ink-dim);
+      }
+      .progress {
+        display: flex;
+        gap: 6px;
+        flex: 1;
+        justify-content: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #35365a;
+        opacity: 0.5;
+        transition: all 0.35s ease;
+      }
+      .dot.active {
+        width: 28px;
+        opacity: 1;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+
+      .screen {
+        position: relative;
+        height: calc(100% - 52px);
+        padding: 18px 16px 72px 16px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .panel {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+        padding: 12px 10px;
+        animation: fadeIn 0.5s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      h1 {
+        font-size: clamp(22px, 6.2vw, 34px);
+        margin: 6px 0 0;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: clamp(19px, 5.2vw, 26px);
+        margin: 0;
+        line-height: 1.2;
+        color: var(--ink-dim);
+      }
+      p {
+        margin: 0;
+        color: var(--ink-dim);
+        font-size: clamp(14px, 4.1vw, 17px);
+        line-height: 1.5;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        color: var(--accent-2);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        color: var(--ink);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .next-btn {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        border: none;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #1a0931;
+        box-shadow: 0 4px 12px rgba(255, 110, 199, 0.35);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease, transform 0.2s ease;
+        z-index: 10;
+      }
+      .next-btn.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .next-btn:active {
+        transform: translateX(-50%) scale(0.95);
+      }
+
+      .hint {
+        position: absolute;
+        bottom: 74px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #a8abda;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      /* floating decorations */
+      .sparkle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fff, #fff0 60%);
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.6);
+        opacity: 0.75;
+        animation: float 7s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* rain */
+      .rain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .drop {
+        position: absolute;
+        width: 2px;
+        height: 36px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0),
+          rgba(124, 247, 255, 0.9)
+        );
+        filter: blur(0.2px);
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+        }
+      }
+
+      /* heart confetti */
+      .heart {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        transform: rotate(45deg);
+        animation: pop 1s ease forwards;
+      }
+      .heart:before,
+      .heart:after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .heart:before {
+        left: -7px;
+      }
+      .heart:after {
+        top: -7px;
+      }
+      @keyframes pop {
+        0% {
+          opacity: 0;
+          transform: translateY(12px) scale(0.5) rotate(45deg);
+        }
+        60% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-40px) scale(1.2) rotate(45deg);
+        }
+      }
+
+      /* quiz */
+      .quiz {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+        max-width: 520px;
+      }
+      .option {
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.14s ease;
+      }
+      .option:active {
+        transform: scale(0.98);
+      }
+      .option.correct {
+        outline: 2px solid var(--good);
+        background: rgba(81, 226, 155, 0.08);
+      }
+      .option.wrong {
+        outline: 2px solid #ff7a7a;
+        background: rgba(255, 122, 122, 0.08);
+      }
+      .tiny {
+        font-size: 12px;
+        color: #aeb3ff;
+      }
+
+      /* beautiful page big text */
+      .big {
+        font-size: clamp(26px, 8vw, 44px);
+        line-height: 1.1;
+        background: linear-gradient(180deg, #fff, #d9ddff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 900;
+      }
+
+      /* mobile safe scroll */
+      .scroll {
+        max-height: 56vh;
+        overflow: auto;
+        padding: 0 6px;
+      }
+
+      /* footer note */
+      .footer {
+        position: absolute;
+        bottom: 8px;
+        width: 100%;
+        text-align: center;
+        font-size: 11px;
+        color: #7a7fb3;
+        opacity: 0.8;
+      }
+
+      /* smaller phones tweaks */
+      @media (max-width: 360px) {
+        .next-btn {
+          font-size: 14px;
+          padding: 12px 14px;
+        }
+        .panel {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="card" id="card">
+        <div class="topbar">
+          <div class="brand">🌈 Saturday Special</div>
+          <div class="progress" id="progress"></div>
+          <div class="brand" id="pager">1/1</div>
+        </div>
+
+        <div class="screen" id="screen">
+          <!-- Panels will be injected here -->
+        </div>
+
+        <button class="next-btn" id="next">Next ➡️</button>
+
+        <div class="hint" id="hint">
+          (button appears when you finish reading 💖)
+        </div>
+
+        <div class="rain" id="rain"></div>
+        <div class="footer">Made with a sky full of sprinkles ✨</div>
+      </div>
+    </div>
+
+    <script>
+      // Utility: create elements
+      const el = (t, cls, html) => {
+        const e = document.createElement(t);
+        if (cls) e.className = cls;
+        if (html !== undefined) e.innerHTML = html;
+        return e;
+      };
+
+      // Slides content (small cute paragraphs, emojis, shayari, games, countdown)
+      const slides = [
+        {
+          id: "intro",
+          html: `
+          <div class="panel">
+            <span class="tag">🎉 Happy Birthday, <strong>Satwika</strong> a.k.a. <strong>Saturday</strong>! 🥳</span>
+            <h1>Heey Birthday Star 🌟</h1>
+            <p class="scroll">Tiny rain couldn't stop big love. Today is YOUR day and I built this teensy phone garden just for you 🌷📱</p>
+            <p>Ready to open your presents (they're words, sparkles & giggles)? 😄</p>
+            <div class="pill">Tip: read each page, then a sneaky button pops up somewhere! 👀</div>
+          </div>`,
+        },
+        {
+          id: "rain-cheer",
+          html: `
+          <div class="panel">
+            <h1>When it rains… we add glitter ☔✨</h1>
+            <p class="scroll">Party plans got washed by clouds, but guess what? Even clouds come only to make your crown shinier 👑. We celebrate anyway — with pixels, poems, and your unstoppable smile 💖</p>
+            <p>Deep breath… in… out… now boop your nose 👉👃 and smile 😁</p>
+            <p class="tiny">(yes I can see you through friendship Wi‑Fi 😜)</p>
+          </div>`,
+        },
+        {
+          id: "shayari",
+          html: `
+  <div class="panel">
+    <h2>A tiny birthday verse, just for you 💌</h2>
+    <p class="scroll">
+      The rain tried to pause the party, but joy never stops,<br/>
+      One smile from you, Saturday, and even clouds bow down.<br/>
+      Let storms arrive, your light still breaks through,<br/>
+      Every birthday beat feels like it’s dancing <em>with you</em>. 💃🌧️✨
+    </p>
+  </div>`,
+        },
+
+        {
+          id: "mini-game",
+          html: `
+          <div class="panel">
+            <h1>Giggle Quiz 😹</h1>
+            <p>Pick the most <em>Saturdayish</em> answer!</p>
+            <div class="quiz" id="quiz1"></div>
+            <p class="tiny">(Zero marks. Infinite bragging rights.)</p>
+          </div>`,
+          onMount() {
+            const q = {
+              question: "Best plan when it rains on your birthday?",
+              options: [
+                "Build an ark and adopt 2 pandas 🐼🐼",
+                "Dance with umbrella like a Bollywood main lead ☔🕺",
+                "Turn the day into a snackathon 🍟🍫",
+                "All of the above (obviously).",
+              ],
+              correct: 3,
+            };
+            const wrap = document.getElementById("quiz1");
+            const qEl = el("p", "", "Q: " + q.question);
+            wrap.appendChild(qEl);
+            q.options.forEach((txt, i) => {
+              const o = el("button", "option", txt);
+              o.addEventListener("click", () => {
+                [...wrap.querySelectorAll(".option")].forEach(
+                  (x) => (x.disabled = true)
+                );
+                if (i === q.correct) {
+                  o.classList.add("correct");
+                  popHearts(7);
+                } else {
+                  o.classList.add("wrong");
+                }
+              });
+              wrap.appendChild(o);
+            });
+          },
+        },
+        {
+          id: "venice-mall",
+          html: `
+          <div class="panel">
+            <h1>⏰ Venice Mall Dash!</h1>
+            <p>Time now: <strong>6:00 PM</strong> (hostel gate closes at <strong>7:00 PM</strong>)</p>
+            <p class="scroll">Mission: grab one fun thing → a tiny dessert 🍧, a selfie with neon 🎇, or a quick window‑shop strut 💃. We’ve got a live countdown ⤵</p>
+            <div class="pill" id="countdown">60:00</div>
+            <p class="tiny">Pro tip: If someone asks, say “I’m speedrunning joy.” 🏁</p>
+          </div>`,
+          onMount() {
+            startCountdown(60 * 60);
+          },
+        },
+        {
+          id: "beauty",
+          html: `
+          <div class="panel">
+            <div class="tag">Honest moment 💗</div>
+            <div class="big">You look <em>unfairly</em> beautiful today.</div>
+            <p>Like — “traffic‑stopping, rain‑pausing, hearts‑confusing” gorgeous. ✨</p>
+            <p>Keep that glow, Saturday. It suits you too much 🌸</p>
+          </div>`,
+        },
+        {
+          id: "tricky-1",
+          html: `
+    <div class="panel">
+      <h1>Tricky-silly question 🤪</h1>
+      <div class="quiz" id="quiz2a"></div>
+    </div>`,
+          onMount() {
+            const q = {
+              q: "If Saturday is your nickname, which day loves you most?",
+              a: ["Monday", "Funday", "Caturday", "Everyday 🙃"],
+              c: 3,
+            };
+            const wrap = document.getElementById("quiz2a");
+            wrap.append(el("p", "", `Q: ${q.q}`));
+            q.a.forEach((txt, i) => {
+              const b = el("button", "option", txt);
+              b.addEventListener(
+                "click",
+                () => {
+                  [...wrap.querySelectorAll("button.option")].forEach(
+                    (x) => (x.disabled = true)
+                  );
+                  if (i === q.c) {
+                    b.classList.add("correct");
+                    popHearts(6);
+                  } else {
+                    b.classList.add("wrong");
+                  }
+                },
+                { once: true }
+              );
+              wrap.appendChild(b);
+            });
+          },
+        },
+        {
+          id: "tricky-2",
+          html: `
+    <div class="panel">
+      <h1>Another tricky-silly one 🤓</h1>
+      <div class="quiz" id="quiz2b"></div>
+    </div>`,
+          onMount() {
+            const q = {
+              q: "Spell “S A T W I K A” but clap on vowels. Ready?",
+              a: [
+                "S👏T👏W👏K👏",
+                "S👏A👏T👏W👏I👏K👏A👏",
+                "SATWIKA (no claps, rebel 😎)",
+                "Saturday already stole the claps",
+              ],
+              c: 1,
+            };
+            const wrap = document.getElementById("quiz2b");
+            wrap.append(el("p", "", `Q: ${q.q}`));
+            q.a.forEach((txt, i) => {
+              const b = el("button", "option", txt);
+              b.addEventListener(
+                "click",
+                () => {
+                  [...wrap.querySelectorAll("button.option")].forEach(
+                    (x) => (x.disabled = true)
+                  );
+                  if (i === q.c) {
+                    b.classList.add("correct");
+                    popHearts(6);
+                  } else {
+                    b.classList.add("wrong");
+                  }
+                },
+                { once: true }
+              );
+              wrap.appendChild(b);
+            });
+          },
+        },
+        {
+          id: "gratitude",
+          html: `
+          <div class="panel">
+            <h1>For my best friend 💫</h1>
+            <p class="scroll">Thank you for being the warm ringtone in a noisy world 📱🎶<br/>for sharing snacks, secrets, and spontaneous wisdom. May your year be full of soft sunsets, louder laughs, and adventures that start with “What if…?”</p>
+            <p>Ready for your birthday wish? Make one now… 3… 2… 1… 🕯️</p>
+          </div>`,
+        },
+        {
+          id: "finale",
+          html: `
+          <div class="panel">
+            <h1>Happy Birthday, Saturday! 🎂🌈</h1>
+            <p>Every raindrop today = one new reason to smile this year.</p>
+            <p>Tap the button below to shower hearts whenever you need a boost 💘</p>
+            <button class="option" id="shower">Make it rain hearts 💞</button>
+            <p class="tiny">(P.S. I owe you a party rain‑check — with extra fries 🍟)</p>
+          </div>`,
+          onMount() {
+            const btn = document.getElementById("shower");
+            btn.addEventListener("click", () => {
+              for (let i = 0; i < 18; i++)
+                setTimeout(() => popHearts(1), i * 60);
+            });
+          },
+        },
+      ];
+
+      // Build UI
+      const screen = document.getElementById("screen");
+      const next = document.getElementById("next");
+      const hint = document.getElementById("hint");
+      const pager = document.getElementById("pager");
+      const rainLayer = document.getElementById("rain");
+      const progress = document.getElementById("progress");
+
+      // Progress dots
+      slides.forEach((_, i) =>
+        progress.appendChild(el("div", "dot" + (i === 0 ? " active" : "")))
+      );
+
+      let idx = 0;
+      let nextTimer = null;
+      let allowNext = false;
+
+      function render() {
+        // panel
+        screen.innerHTML = "";
+        const wrap = el("div", "panel");
+        wrap.innerHTML = slides[idx].html;
+        screen.appendChild(wrap);
+
+        // page index
+        pager.textContent = `${idx + 1}/${slides.length}`;
+        [...progress.children].forEach((d, i) =>
+          d.classList.toggle("active", i === idx)
+        );
+
+        // delayed next button + random position
+        next.classList.remove("show");
+        allowNext = false;
+        hint.style.opacity = 0.9;
+        clearTimeout(nextTimer);
+        nextTimer = setTimeout(() => {
+          next.classList.add("show");
+          allowNext = true;
+          hint.style.opacity = 0.0;
+        }, 1800 + Math.random() * 800);
+
+        // on mount hook
+        slides[idx].onMount && slides[idx].onMount();
+
+        // celebratory hearts on certain pages
+        if (slides[idx].id === "intro" || slides[idx].id === "finale") {
+          for (let i = 0; i < 8; i++) setTimeout(() => popHearts(1), i * 120);
+        }
+      }
+
+      next.addEventListener("click", () => {
+        if (!allowNext) return;
+        idx = (idx + 1) % slides.length;
+        render();
+      });
+
+      // Hearts pop
+      function popHearts(n = 1) {
+        const card = document.getElementById("card");
+        for (let i = 0; i < n; i++) {
+          const h = el("div", "heart");
+          const rX = Math.random() * card.clientWidth;
+          const rY =
+            Math.random() * card.clientHeight * 0.6 + card.clientHeight * 0.2;
+          h.style.left = rX + "px";
+          h.style.top = rY + "px";
+          card.appendChild(h);
+          setTimeout(() => h.remove(), 900);
+        }
+      }
+
+      // Rain generator
+      function startRain() {
+        const drops = 60; // small for mobile perf
+        for (let i = 0; i < drops; i++) {
+          const d = el("div", "drop");
+          const delay = Math.random() * 2000;
+          const dur = 1000 + Math.random() * 1400;
+          d.style.left = Math.random() * 100 + "%";
+          d.style.top = -Math.random() * 100 + "vh";
+          d.style.animationDuration = dur + "ms";
+          d.style.animationDelay = delay + "ms";
+          rainLayer.appendChild(d);
+        }
+      }
+
+      // Countdown (seconds)
+      let countdownTimer = null;
+      function startCountdown(total) {
+        const pill = document.getElementById("countdown");
+        clearInterval(countdownTimer);
+        let t = total; // start from 60:00
+        const fmt = (s) =>
+          `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(
+            s % 60
+          ).padStart(2, "0")}`;
+        pill.textContent = fmt(t);
+        countdownTimer = setInterval(() => {
+          t--;
+          pill.textContent = fmt(Math.max(0, t));
+          if (t % 30 === 0) popHearts(2);
+          if (t <= 0) {
+            clearInterval(countdownTimer);
+            pill.textContent = "00:00";
+            pill.style.borderColor = "var(--accent-3)";
+            pill.style.color = "var(--accent-3)";
+            pill.innerHTML += " — Sprint back! 🏃‍♀️💨";
+          }
+        }, 1000);
+      }
+
+      // Sparkles
+      function sprinkle() {
+        const c = document.getElementById("card");
+        for (let i = 0; i < 8; i++) {
+          const s = el("div", "sparkle");
+          s.style.left = Math.random() * 100 + "%";
+          s.style.top = Math.random() * 100 + "%";
+          s.style.animationDelay = Math.random() * 4 + "s";
+          c.appendChild(s);
+        }
+      }
+
+      // Init
+      startRain();
+      sprinkle();
+      render();
+    </script>
+  </body>
+</html>
